@@ -3,32 +3,55 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
     <title>Document</title>
     <style>
       body {
         margin: 0;
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        height: 100vh;
       }
 
-      div {
+      nav {
+        padding-inline: 32px;
+        background-color: lightblue;
+      }
+
+      .container {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      ul {
+        display: flex;
+        flex-direction: row;
+        gap: 24px;
+        list-style: none;
+      }
+
+      ul a {
+        text-decoration: none;
+        color: grey;
+      }
+
+      .form-container {
+        min-height: calc(100vh - 100px);
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 8px;
+        flex-direction: column;
       }
 
       .password-field {
         position: relative;
         display: inline-block;
+
       }
 
       .password-field input {
         width: 300px;
         height: 30px;
         padding-right: 40px;
+        border-radius: 12px;
       }
 
       .password-field button {
@@ -45,29 +68,100 @@
         width: 20px;
         height: 20px;
       }
+
+      .brand h4 {
+        color: grey;
+      }
+
+      .burger {
+        display: none;
+        border: none;
+        background: none;
+        font-size: 24px;
+        cursor: pointer;
+      }
+
+      @media (max-width: 768px) {
+        .burger {
+          display: block;
+        }
+        ul {
+          display: none;
+          position: absolute;
+          top: 60px;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          gap: 16px;
+          padding: 20px;
+          margin: 0;
+          background: lightblue;
+          text-align: center;
+        }
+
+        ul.active {
+          display: flex;
+          align-items: start;
+        }
+      }
     </style>
   </head>
   <body>
+    <nav>
+      <div class="container">
+        <div class="brand">
+          <h4>Toko Toki</h4>
+        </div>
+
+        <button class="burger">
+          <img src="menu.svg" alt="" id="btn-burger" />
+        </button>
+
+        <ul id="nav-menu">
+          <li><a href="">Home</a></li>
+          <li><a href="">About</a></li>
+          <li><a href="">Order</a></li>
+          <li><a href="">Menu</a></li>
+        </ul>
+      </div>
+    </nav>
     <div>
-        <form class="password-field">
-          <label for="password">password</label>
-        <input type="password" id="password" />
-        <button type="button" id="toggle-visiblity"><img id="eye-icon" src="eye-off.svg" alt="" /></button>
-      </form>
+      <div class="form-container">
+        <h1>Input Password</h1>
+        <form action="">
+          <div class="password-field">
+            <label for="password">password</label>
+            <input type="password" id="password" />
+            <button type="button" id="toggle-visiblity">
+              <img id="eye-icon" src="eye-off.svg" alt="" />
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
     <script>
-        const passwordInput = document.getElementById("password")
-        const toggleVisiblity = document.getElementById("toggle-visiblity")
-        const eyeIcon = document.getElementById("eye-icon")
-        toggleVisiblity.addEventListener("click",function(){
-            if (passwordInput.getAttribute("type") === "password") {
-                passwordInput.setAttribute("type","text")
-                eyeIcon.setAttribute("src", "eye.svg")
-            } else {
-                passwordInput.setAttribute("type", "password")
-                eyeIcon.setAttribute("src", "eye-off.svg")
-            }
-        })
+      const passwordInput = document.getElementById("password");
+      const toggleVisiblity = document.getElementById("toggle-visiblity");
+      const eyeIcon = document.getElementById("eye-icon");
+      const navMenu = document.getElementById("nav-menu");
+      const burgerBtn = document.getElementById("btn-burger");
+      toggleVisiblity.addEventListener("click", function () {
+        if (passwordInput.getAttribute("type") === "password") {
+          passwordInput.setAttribute("type", "text");
+          eyeIcon.setAttribute("src", "eye.svg");
+        } else {
+          passwordInput.setAttribute("type", "password");
+          eyeIcon.setAttribute("src", "eye-off.svg");
+        }
+      });
+
+      burgerBtn.addEventListener("click", function () {
+        if (navMenu.classList.contains("active")) {
+          navMenu.classList.remove("active");
+        } else {
+          navMenu.classList.add("active");
+        }
+      });
     </script>
   </body>
 </html>
