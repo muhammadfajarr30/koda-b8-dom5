@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      div {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .password-field {
+        position: relative;
+        display: inline-block;
+      }
+
+      .password-field input {
+        width: 300px;
+        height: 30px;
+        padding-right: 40px;
+      }
+
+      .password-field button {
+        position: absolute;
+        right: 8px;
+        top: 25%;
+        border: none;
+        background: none;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      .password-field button img {
+        width: 20px;
+        height: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+        <form class="password-field">
+          <label for="password">password</label>
+        <input type="password" id="password" />
+        <button type="button" id="toggle-visiblity"><img id="eye-icon" src="eye-off.svg" alt="" /></button>
+      </form>
+    </div>
+    <script>
+        const passwordInput = document.getElementById("password")
+        const toggleVisiblity = document.getElementById("toggle-visiblity")
+        const eyeIcon = document.getElementById("eye-icon")
+        toggleVisiblity.addEventListener("click",function(){
+            if (passwordInput.getAttribute("type") === "password") {
+                passwordInput.setAttribute("type","text")
+                eyeIcon.setAttribute("src", "eye.svg")
+            } else {
+                passwordInput.setAttribute("type", "password")
+                eyeIcon.setAttribute("src", "eye-off.svg")
+            }
+        })
+    </script>
+  </body>
+</html>
